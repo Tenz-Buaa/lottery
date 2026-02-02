@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年会抽奖系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 背景动画 -->
+    <div class="background-animation"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>🎊 年会抽奖系统 🎊</h1>
+            <div class="company-logo">2026新春年会</div>
+        </header>
+
+        <!-- 管理面板 -->
+        <div class="admin-panel" id="adminPanel">
+            <h2>管理面板</h2>
+
+            <!-- 参与者管理 -->
+            <div class="section">
+                <h3>参与者管理</h3>
+                <textarea id="participantsInput" placeholder="输入参与者信息，每行一个，格式：姓名,部门,工号&#10;例如：张三,技术部,001&#10;李四,市场部,002"></textarea>
+                <button onclick="lottery.importParticipants()">导入参与者</button>
+                <button onclick="lottery.loadSampleData()">加载示例数据</button>
+                <div class="info">当前参与人数: <span id="participantCount">0</span></div>
+            </div>
+
+            <!-- 奖项配置 -->
+            <div class="section">
+                <h3>奖项配置</h3>
+                <div id="prizeConfig">
+                    <div class="prize-item">
+                        <input type="text" placeholder="奖项名称" value="特等奖" id="prize1Name">
+                        <input type="number" placeholder="数量" value="1" min="1" id="prize1Count">
+                        <input type="text" placeholder="奖品" value="MacBook Pro" id="prize1Gift">
+                    </div>
+                    <div class="prize-item">
+                        <input type="text" placeholder="奖项名称" value="一等奖" id="prize2Name">
+                        <input type="number" placeholder="数量" value="3" min="1" id="prize2Count">
+                        <input type="text" placeholder="奖品" value="iPhone 15" id="prize2Gift">
+                    </div>
+                    <div class="prize-item">
+                        <input type="text" placeholder="奖项名称" value="二等奖" id="prize3Name">
+                        <input type="number" placeholder="数量" value="5" min="1" id="prize3Count">
+                        <input type="text" placeholder="奖品" value="iPad" id="prize3Gift">
+                    </div>
+                    <div class="prize-item">
+                        <input type="text" placeholder="奖项名称" value="三等奖" id="prize4Name">
+                        <input type="number" placeholder="数量" value="10" min="1" id="prize4Count">
+                        <input type="text" placeholder="奖品" value="小米手环" id="prize4Gift">
+                    </div>
+                </div>
+                <button onclick="lottery.savePrizeConfig()">保存奖项配置</button>
+            </div>
+
+            <button class="btn-primary" onclick="lottery.startLotteryMode()">开始抽奖</button>
+        </div>
+
+        <!-- 抽奖界面 -->
+        <div class="lottery-panel hidden" id="lotteryPanel">
+            <!-- 当前奖项 -->
+            <div class="current-prize">
+                <h2 id="currentPrizeName">特等奖</h2>
+                <p id="currentPrizeGift">MacBook Pro</p>
+                <p>本轮抽取 <span id="currentPrizeCount">1</span> 名</p>
+                <p style="font-size: 0.8em; margin-top: 10px; opacity: 0.9;">
+                    剩余可抽奖人数: <span id="remainingCount" style="font-weight: bold; color: #ffd700;">0</span> 人
+                    <br>
+                    <span style="font-size: 0.85em; color: #fff;">（已中奖者不再参与后续抽奖）</span>
+                </p>
+            </div>
+
+            <!-- 滚动名单 -->
+            <div class="rolling-area">
+                <div class="rolling-names" id="rollingNames"></div>
+            </div>
+
+            <!-- 中奖结果 -->
+            <div class="winners-display" id="winnersDisplay"></div>
+
+            <!-- 控制按钮 -->
+            <div class="controls">
+                <button class="btn-start" id="startBtn" onclick="lottery.startRolling()">开始抽奖</button>
+                <button class="btn-stop hidden" id="stopBtn" onclick="lottery.stopRolling()">停止</button>
+                <button class="btn-next hidden" id="nextBtn" onclick="lottery.nextPrize()">下一轮抽奖</button>
+                <button class="btn-secondary" onclick="lottery.backToAdmin()">返回管理</button>
+                <button class="btn-secondary" onclick="lottery.exportResults()">导出结果</button>
+            </div>
+        </div>
+
+        <!-- 中奖记录 -->
+        <div class="results-panel hidden" id="resultsPanel">
+            <h2>中奖记录</h2>
+            <div id="allResults"></div>
+            <button onclick="lottery.backToAdmin()">返回</button>
+        </div>
+    </div>
+
+    <!-- 音效 -->
+    <audio id="rollingSound" loop>
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+    <audio id="winSound">
+        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
